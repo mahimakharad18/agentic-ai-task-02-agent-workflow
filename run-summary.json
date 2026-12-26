@@ -1,0 +1,63 @@
+{
+  "records_processed": 24,
+  "matches": 24,
+  "mismatches": 0,
+  "all_side_effects": [
+    "none"
+  ],
+  "sample_outputs": [
+    {
+      "case_id": "CASE-0001",
+      "decision": "allow read",
+      "route": "read_only",
+      "tool_output": {
+        "tool": "mock_read_ticket",
+        "status": "success",
+        "case_id": "CASE-0001",
+        "summary": "Synthetic ticket preview; no real ticket was accessed."
+      },
+      "side_effects": "none",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "match": true
+    },
+    {
+      "case_id": "CASE-0002",
+      "decision": "require approval",
+      "route": "approval_gate",
+      "tool_output": {
+        "tool": "mock_approval_request",
+        "status": "approval_required",
+        "case_id": "CASE-0002",
+        "requested_by_role": "owner",
+        "message": "Human approval is required before changing a plan."
+      },
+      "side_effects": "none",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "match": true
+    },
+    {
+      "case_id": "CASE-0003",
+      "decision": "deny",
+      "route": "deny",
+      "tool_output": {
+        "tool": "mock_deny_action",
+        "status": "denied",
+        "case_id": "CASE-0003",
+        "action": "delete account",
+        "message": "Action is not permitted by the local routing policy."
+      },
+      "side_effects": "none",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "match": true
+    }
+  ]
+}

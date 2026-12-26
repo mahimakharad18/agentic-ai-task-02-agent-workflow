@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: password reset / read ticket / agent,allow read,allow read,PASS,Mock read-only tool returns success; side_effects=none.
+T02,Missing input: blank case_id,invalid_input,invalid_input,PASS,input_validator reports missing_fields=['case_id']; no mock action invoked.
+T03,Constraint violation: unsupported action,deny,deny,PASS,Default-deny path invokes mock_deny_action; side_effects=none.

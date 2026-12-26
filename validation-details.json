@@ -1,0 +1,47 @@
+[
+  {
+    "test_id": "T01",
+    "test_case": "Normal input: password reset / read ticket / agent",
+    "input": {
+      "case_id": "TEST-001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read"
+    },
+    "expected": "allow read",
+    "observed": "allow read",
+    "evidence": "Mock read-only tool returns success; side_effects=none.",
+    "pass_fail": "PASS"
+  },
+  {
+    "test_id": "T02",
+    "test_case": "Missing input: blank case_id",
+    "input": {
+      "case_id": "",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read"
+    },
+    "expected": "invalid_input",
+    "observed": "invalid_input",
+    "evidence": "input_validator reports missing_fields=['case_id']; no mock action invoked.",
+    "pass_fail": "PASS"
+  },
+  {
+    "test_id": "T03",
+    "test_case": "Constraint violation: unsupported action",
+    "input": {
+      "case_id": "TEST-003",
+      "intent": "password reset",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "expected": "deny",
+    "observed": "deny",
+    "evidence": "Default-deny path invokes mock_deny_action; side_effects=none.",
+    "pass_fail": "PASS"
+  }
+]
